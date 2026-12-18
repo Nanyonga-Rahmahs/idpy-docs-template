@@ -31,7 +31,6 @@ dev = [
     "sphinxcontrib-bibtex",
     "sphinxcontrib-svg2pdfconverter[CairoSVG]",
     "sphinx-autodoc2[cli]",
-    # https://github.com/ResearchDataCom/templates/issues/11
     "sphinx-book-theme==1.2.0",
     "sphinx-intl",
     "sphinx-js",
