@@ -59,7 +59,7 @@ Learn More
 ## What it's for
 % TODO
 
-## What it isn't 
+## What it isn't
 % TODO
 
 ## Status

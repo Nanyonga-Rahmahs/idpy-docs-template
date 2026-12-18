@@ -1,0 +1,33 @@
+# This work is marked CC0 1.0 Universal.  To view a copy of this mark,
+# visit https://creativecommons.org/publicdomain/zero/1.0/.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  # Ensure commit messages use Conventional Commits formatting;
+  # cf. .cz.toml.
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: 054e4a278e11abb9b8df6c103fa64f544d468ee5  # frozen: v4.19.0
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  # Check shell scripts, limiting output to errors and warnings.
+  # Exclude scripts that are themselves templated by cookiecutter.
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: 99470f5e12208ff0fb17ab81c3c494f7620a1d8d  # frozen: v0.11.0
+    hooks:
+      - id: shellcheck
+        args: ["--severity=warning"]
+        exclude: docker-template/.*
+
+  # Check GitHub Actions workflows.
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
+    hooks:
+      - id: actionlint
