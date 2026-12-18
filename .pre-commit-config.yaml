@@ -24,7 +24,7 @@ repos:
     hooks:
       - id: shellcheck
         args: ["--severity=warning"]
-        exclude: docker-template/.*
+
 
   # Check GitHub Actions workflows.
   - repo: https://github.com/rhysd/actionlint
